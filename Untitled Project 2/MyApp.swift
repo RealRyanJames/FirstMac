@@ -7,7 +7,7 @@ import SwiftUI
         WindowGroup {
             
             ContentView()
-        
+            
         }
     }
 }
