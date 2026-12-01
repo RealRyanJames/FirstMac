@@ -7,7 +7,8 @@ import SwiftUI
         WindowGroup {
             
             ContentView()
-            
         }
+        .windowResizability(.contentSize)
+
     }
 }

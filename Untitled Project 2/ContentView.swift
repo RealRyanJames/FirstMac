@@ -6,13 +6,18 @@ struct ContentView: View {
     @State var age: Int = 0
     @State var message: String = ""
     @State var text = Texts(text: "Welcome to Learning Practice Application...")
+        
+    @State var m = Rect(message: "Hello from Swift Programming".uppercased())
+       
 
     var body: some View {
 
         VStack {
-            
-                Spacer()
-            
+        
+                Spacer()    
+                Text(m.messageX())
+                    .padding()
+        
                 Text(text.generateText())
                     .font(.largeTitle)
                     .fontWeight(.bold)
@@ -32,11 +37,13 @@ struct ContentView: View {
                     .padding()
                     .foregroundColor(Color.black)
                     .background(Color.mint)
+                    
              }                
                              
             HStack(alignment: .center) {
             
                 Button("Change") {
+                            
                             
                     self.name = "SwiftUI Is Amazing..."
                     self.age = 13 * 2
@@ -47,6 +54,24 @@ struct ContentView: View {
             }
         }
     }
+}
+
+protocol UserOptions {
+    
+    func messageX() -> String
+}
+
+struct Rect: UserOptions {
+    
+    let message: String;
+
+    func messageX() -> String {
+        
+        return message
+    }
+    
+    
+
 }
 
 func showText() -> String {
